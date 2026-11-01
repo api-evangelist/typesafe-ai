@@ -64,35 +64,124 @@
 > Full detail: **[Where this data comes from](https://apievangelist.com/about/where-our-data-comes-from)**
 <!-- API-EVANGELIST-PROVENANCE:END -->
 
-TypeSafe AI is a San Francisco AI lab building **System One models** — a class of model trained to
-return typed, calibrated decisions for software rather than generated text. Its flagship and first
-System One model, **Jev**, is served by a single HTTP endpoint: `POST /v1/systemone` takes a `state`
-plus a map of typed questions and returns one structured answer per question, each carrying
-probabilities and (for Choice and Score) a confidence value.
+TypeSafe AI is a San Francisco AI lab building System One models — a class of model trained to return typed, calibrated decisions for software instead of generated text. Its flagship and first System One model, Jev, is served by a single HTTP endpoint: POST /v1/systemone takes a `state` (a string, JSON object, or array) plus a map of typed questions and returns one structured answer per question. Three question primitives are published: Noul (a yes/no question answered with the probability the answer is yes), Choice (one option from a caller-defined set, returned with the full probability distribution) and Score (a rating against ordered rubric levels, returned as a probability-weighted value plus a legend). Choice and Score answers also carry a confidence value derived from the distribution, which is the mechanism TypeSafe intends callers to threshold on to decide when code may act autonomously and when it must escalate to a human. The model is trained with Reinforcement Learning for Calibrated Decisions (RLCD) rather than RLHF, is not fine-tuned or LoRA-adapted per customer, and is not trained on customer requests or responses. The company publishes an OpenAPI 3.1 contract on its API host, official Python and TypeScript SDKs, an installable Agent Skill for Claude Code and other coding agents, an A2A agent card, an anonymous documentation MCP server, an llms.txt index, a Better Stack status page and a Vanta trust center.
 
-- Website: https://typesafe.ai/
-- Docs: https://docs.typesafe.ai/
-- API reference: https://docs.typesafe.ai/api
-- OpenAPI 3.1.0 (provider-served): https://api.typesafe.ai/openapi.json
+**Areas:** Artificial Intelligence · Machine Learning · Classification · Content Moderation · Decision Support · Structured Outputs · Inference · LLM Alternative · Agent Skills · MCP · Agent-Native · Developer Tools
 
-## What this profile holds
+## TypeSafe AI on APIs.io
 
-Profiled 2026-09-19. Every artifact below was searched, probed or derived from public surfaces —
-see each file's `method:` and `source:` frontmatter.
+Everything profiled for TypeSafe AI is published on APIs.io rather than in this repository. Start at the provider page — **[apis.io/providers/typesafe-ai/](https://apis.io/providers/typesafe-ai/)** — or go straight to one of the APIs or properties below.
 
-| Surface | Where |
+### APIs (3)
+
+- [TypeSafe AI Documentation MCP Server](https://apis.io/apis/typesafe-ai/docs-mcp/) — Hosted, anonymous, read-mostly MCP server over the published TypeSafe documentation corpus. Three tools: search_type_safe_ai (knowledge-base search),…
+- [TypeSafe AI Models API](https://apis.io/apis/typesafe-ai/typesafe-ai-models-api/) — The Models API from TypeSafe AI — 1 operation(s) for models.
+- [TypeSafe AI Systemone API](https://apis.io/apis/typesafe-ai/typesafe-ai-systemone-api/) — The Systemone API from TypeSafe AI — 1 operation(s) for systemone.
+
+### Published properties
+
+Each property below is a page on APIs.io carrying the machine-readable artifact and what it says.
+
+#### MCP servers (1)
+
+Model Context Protocol servers that expose the API to agents.
+
+- [TypeSafe AI](https://apis.io/servers/typesafe-ai/typesafe-ai/)
+
+#### Overlays (1)
+
+OpenAPI overlays, including conversational phrasing for each operation.
+
+- [Typesafe Ai Openapi Overlay](https://apis.io/overlays/typesafe-ai/typesafe-ai-openapi-overlay/)
+
+#### Security (4)
+
+Authentication, trust centre, and vulnerability disclosure.
+
+- [Typesafe Ai Authentication](https://apis.io/security/typesafe-ai/typesafe-ai-authentication/)
+- [Typesafe Ai Domain Security](https://apis.io/security/typesafe-ai/typesafe-ai-domain-security/)
+- [Typesafe Ai Trust Center](https://apis.io/security/typesafe-ai/typesafe-ai-trust-center/)
+- [Typesafe Ai Vulnerability Disclosure](https://apis.io/security/typesafe-ai/typesafe-ai-vulnerability-disclosure/)
+
+#### Plans and pricing (1)
+
+Published plans, tiers and prices.
+
+- [Typesafe Ai Plans Pricing](https://apis.io/plans/typesafe-ai/typesafe-ai-plans-pricing/)
+
+#### Rate limits (1)
+
+Published request limits.
+
+- [Typesafe Ai Rate Limits](https://apis.io/rate-limits/typesafe-ai/typesafe-ai-rate-limits/)
+
+## Where to find this API
+
+Links to the company's own pages. This repository publishes no copy of their specifications — the canonical document is theirs and lives at the URLs below.
+
+- [Website](https://typesafe.ai/)
+- [Documentation](https://docs.typesafe.ai/introduction)
+- [Getting started](https://docs.typesafe.ai/introduction/quickstart)
+- [API reference](https://docs.typesafe.ai/api)
+- [Sign up](https://console.typesafe.ai/)
+- [Blog](https://typesafe.ai/blog/introducing-system-one-models-and-jev)
+- [Trust centre](https://trust.typesafe.ai/)
+- [Terms of service](https://typesafe.ai/legal/terms)
+- [Privacy policy](https://typesafe.ai/legal/privacy-policy)
+- [GitHub](https://github.com/typesafe-ai)
+- [Status](https://status.typesafe.ai/)
+
+## API Evangelist rating
+
+**Kin Score 51.6** — developing · rubric 0.25.0 · scored 2026-10-23
+
+| Facet | Score |
 |---|---|
-| OpenAPI 3.1.0 (2 operations, 16 schemas) | `openapi/` — verbatim original in `openapi/_original/` |
-| Proposed spec enhancements (servers, applied security, tags, documented failure responses) | `overlays/` |
-| A2A agent card — served, **conformant** | `a2a/` |
-| Hosted MCP server — live, anonymous, docs-scoped | `mcp/` |
-| MCP ↔ REST tool crosswalk (zero overlap: the finding) | `mcp/` |
-| Agent Skills — two provider-published, saved verbatim, plus two generated | `skills/` |
-| llms.txt (provider-published, ~110 entries) | `llms/` |
-| `/.well-known/` probe across 5 hosts — security.txt + agent card | `well-known/` |
-| Official SDKs — Python `typesafe-sdk`, TypeScript `@typesafe-ai/sdk` | `packages/` |
-| Auth (static bearer API key), conventions, errors, data model, examples | `authentication/`, `conventions/`, `errors/`, `data-model/`, `examples/` |
-| Published rate limits, usage price, status page, SDK changelogs | `rate-limits/`, `plans/`, `lifecycle/`, `changelog/` |
-| Domain security, vulnerability disclosure, trust center | `security/` |
-| Horizontal regulatory posture (DPA, residency, incident window, AI transparency) | `regulatory/` |
-| Standards conformance, including what is **not** conformant | `conformance/` |
+| Discoverability | 75.8 |
+| Contract quality | 48.3 |
+| Contract governance | 18.2 |
+| Operational transparency | 36.8 |
+| Developer ergonomics | 69.0 |
+| Access clarity | 35.5 |
+
+**Agent readiness 37.8** — agent-ready
+
+| Agent-readiness dimension | Result |
+|---|---|
+| Spec Presence | yes |
+| Agentic Access | — |
+| Reversibility Documented | — |
+| MCP Server | documented (partial credit) |
+| Auth Clarity | bearer (partial credit) |
+| Idempotency | — |
+| Error Semantics | documented (partial credit) |
+| OpenAPI Examples | documented (partial credit) |
+| Rate Limit Signal | documented (partial credit) |
+| Event Surface Described | — |
+| Agent Skills | yes |
+| Well Known Catalog | yes |
+| Consent Identity | — |
+| Agent Card | conformant |
+| Dry Run Mode | — |
+| Delegated Identity | — |
+| Protected Resource Metadata | — |
+| Dynamic Client Registration | — |
+| Agentic Commerce | — |
+| Pagination Ratio | na |
+| Operation Distinctiveness | na |
+
+**Regulatory alignment 47.3** — Horizontal (data, software, accessibility, platform)
+
+The rubric is published at [github.com/api-evangelist/kin-score](https://github.com/api-evangelist/kin-score). The per-check breakdown behind these numbers — which checks were earned, partial or missed — along with score history and how this provider compares to its peers, is available at [apis.io/providers/typesafe-ai/](https://apis.io/providers/typesafe-ai/).
+
+## How this profile is made
+
+API Evangelist profiles a company's public API surface the way a developer would find it: the website, developer portal and documentation, the specifications it publishes, its public repositories, and its pricing, status and changelog pages. From that it derives the properties above — contracts split per API, workflows, schemas, collections, governance rules, plans and rate limits — and scores them against the published [Kin Score rubric](https://github.com/api-evangelist/kin-score).
+
+The artifacts are published on [APIs.io](https://apis.io), not in this repository. This repository is the public record for TypeSafe AI: the place to say something is wrong, missing or out of date, and to ask for a re-score or a removal.
+
+## Open an issue
+
+- **Something about this listing** — a wrong description, a missing API, a stale artifact or a question about the rating: [open an issue on this repository](https://github.com/api-evangelist/typesafe-ai/issues/new).
+- **A new API, or one that is not in the catalog yet** — [submit it on APIs.io](https://apis.io/add/).
+- **Anything else** — [the APIs.io inbox](https://github.com/api-search/inbox/issues/new) or [info@apievangelist.com](mailto:info@apievangelist.com).
